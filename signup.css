@@ -130,3 +130,51 @@ p {
         font-size: 16px;
     }
 }
+
+.terms-details {
+    text-align: left;
+    background: #f4fbf7;
+    border: 1px solid #b7e4c7;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.terms-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #d8f3dc;
+    padding-bottom: 6px;
+}
+
+.terms-details-header h4 {
+    margin: 0;
+    font-size: 13px;
+    color: #2C6E49;
+}
+
+.close-terms-btn {
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.close-terms-btn:hover {
+    color: #D43F3F;
+}
+
+.terms-details-body p {
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #333;
+}
