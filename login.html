@@ -43,26 +43,31 @@
  
 
 // ================= LOGIN =================
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
 
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;
+// document.getElementById("loginForm").addEventListener("submit", function(e) {
+//     e.preventDefault();
 
-    loginUser(email, password)
-    .then(data => {
-        alert("Login Successful ✅");
+//     let email = document.getElementById("email").value;
+//     let password = document.getElementById("password").value;
 
-         // ✅ Save session
-         localStorage.setItem("session", email);
+//     loginUser(email, password)
+//     .then(data => {
+//         alert("Login Successful ✅");
 
-        // ✅ Show icon immediately
-        showUserView(email);
-    })
-    .catch(err => {
-      alert("Wrong Email or Password ❌");
-    });
-});
+//         // AuthHelper.showSuccessPopup("Login Successful! ✅");
+
+//         // ✅ Save session
+//         localStorage.setItem("session", email);
+
+//         // ✅ Show icon immediately
+//         showUserView(email);
+//     })
+//     .catch(err => {
+//         alert("Wrong email or password! Please signup first. ❌");
+
+//         // AuthHelper.showErrorPopup("Wrong email or password! Please signup first. ❌");
+//     });
+// });
 
 
 // ================= PAGE LOAD =================
