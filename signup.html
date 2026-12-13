@@ -28,8 +28,25 @@
                         <div >
                         
                         <div class="terms" >
-                            <label><input type="checkbox" required> I agree to the <a href="#">Terms & Conditions</a></label>
+                            <label><input type="checkbox" required> I agree to the <a href="#" id="termsLink">Terms & Conditions</a></label>
                         </div>
+                        
+                        
+                        <div id="termsDetailsBox" class="terms-details" style="display: none;">
+                          <div class="terms-details-header">
+                              <h4>Terms &amp; Conditions — Smart Health Guidance</h4>
+                              <button type="button" id="closeTermsBtn" class="close-terms-btn" aria-label="Close Terms">&times;</button>
+                          </div>
+                          <div class="terms-details-body">
+                             <p><strong>1. General Awareness Only:</strong> Smart Health Guidance System provides general health, wellness, and lifestyle guidance for informational purposes only. It does not replace a licensed doctor, medical diagnosis, or clinical treatment.</p>
+                             <p><strong>2. Medical Consultation:</strong> Always consult a qualified healthcare professional before starting any diet, exercise, or health routine, or if you have ongoing symptoms.</p>
+                             <p><strong>3. Emergencies:</strong> Do not rely on this platform during a medical emergency. Contact emergency services or visit the nearest hospital immediately.</p>
+                             <p><strong>4. Accurate Information:</strong> Enter accurate basic details so health guidance remains relevant and safe.</p>
+                             <p><strong>5. Local Storage &amp; Auto Expiry:</strong> In this frontend setup, user and session data is stored locally in your browser (<code>localStorage</code>) and automatically expires/clears after the configured time.</p>
+                             <p><strong>6. Liability:</strong> The creators are not liable for personal health decisions or outcomes based on general guidance shown here.</p>
+                          </div>
+                        </div>
+
                         <button type="submit" class="signup-btn">Sign Up</button>
                     </form>
                     
@@ -67,30 +84,56 @@
         }
 
         // 🚀 Call the function that hits your Oracle APEX URL
-    signupUser(fullname, email, password)
-            .then(data => {
 
-                console.log("API Response:", data); // 🔍 debug
+    // signupUser(fullname, email, password)
+    //         .then(data => {
 
-                if (data.result === 0) {
-                    alert("Email already exists ❌");
-                }else if(data.result === 1){
-                    alert("Password already exists-- ❌");
-                } else {
-                    alert("Signup Successful ✅");
+    //             console.log("API Response:", data); // 🔍 debug
 
-                    localStorage.setItem("session", user);
-                    window.location.href = "index.html";
-                }
+    //             if (data.result === 0) {
+    //                 alert("Email already exists ❌");
+    //             }else if(data.result === 1){
+    //                 alert("Password already exists-- ❌");
+    //             } else {
+    //                 alert("Signup Successful ✅");
+
+    //                 localStorage.setItem("session", user);
+    //                 window.location.href = "index.html";
+    //             }
         
-            })
-            .catch(err => {
-                console.error("Signup Error:", err);
-                alert("Error connecting to database ❌");
-        });
-      });
+    //         })
+    //         .catch(err => {
+    //             console.error("Signup Error:", err);
+    //             alert("Error connecting to database ❌");
+    //     });
+
+           });
       
     </script>
+    
+   <script>
+document.addEventListener("click", function (e) {
+    const link = e.target.closest("#termsLink");
+    const closeBtn = e.target.closest("#closeTermsBtn");
+    const box = document.getElementById("termsDetailsBox");
+
+    if (!box) return;
+
+    if (link) {
+        e.preventDefault();
+        const currentDisplay = window.getComputedStyle(box).display;
+        box.style.display = currentDisplay === "none" ? "block" : "none";
+    }
+
+    if (closeBtn) {
+        e.preventDefault();
+        box.style.display = "none";
+    }
+});
+</script>
+
+
+
   </body>
 </html>                                       
 
