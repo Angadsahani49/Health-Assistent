@@ -129,3 +129,14 @@ p {
         font-size: 16px;
     }
 }
+
+/* Top Middle Popup Notification */
+.auth-popup {
+    position: fixed !important;
+    top: 25px !important;
+    left: 50% !important;
+    right: auto !important;
+    z-index: 999999 !important;
+
+    
+}
